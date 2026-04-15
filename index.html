@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-Why & Corrective Action Form | Quality Engineering</title>
+<style>
+  /* Arial — system font, no import needed */
+
+  :root {
+    --navy:       #002855;
+    --navy-mid:   #003f7f;
+    --navy-light: #d0dce8;
+    --navy-pale:  #edf2f7;
+    --red:        #8b0000;
+    --red-light:  #c0392b;
+    --black:      #1a1a1a;
+    --grey-dark:  #4a5568;
+    --grey-mid:   #718096;
+    --grey-light: #e2e8f0;
+    --white:      #ffffff;
+    --accent:     #b8cce0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0f4f8;
+    font-family: Arial, sans-serif;
+    color: var(--black);
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: 0 4px 32px rgba(0,40,85,0.15);
+    border-top: 6px solid var(--navy);
+  }
+
+  .header {
+    background: var(--navy);
+    padding: 28px 36px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .header-left { flex: 1; }
+  .doc-id {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-family: Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+  }
+  .header h1 span {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+  .header-right { text-align: right; }
+  .header-right .logo-text {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .header-right .logo-sub {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .policy-banner {
+    background: var(--red);
+    padding: 9px 36px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .policy-banner::before {
+    display: none;
+  }
+
+  .form-body { padding: 32px 36px 40px; }
+
+  .section { margin-bottom: 32px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--navy-light);
+  }
+  .section-number {
+    background: var(--navy);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    width: 26px; height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .field-grid { display: grid; gap: 14px; }
+  .field-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .field-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .required-mark { color: var(--red-light); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--grey-light);
+    border-bottom: 2px solid var(--navy-light);
+    background: var(--navy-pale);
+    padding: 9px 12px;
+    font-family: Arial, sans-serif;
+    font-size: 13.5px;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--navy);
+    border-bottom-color: var(--navy);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(0,40,85,0.08);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23002855' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+    cursor: pointer;
+  }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+  .radio-group {
+    display: flex;
+    border: 1px solid var(--grey-light);
+    border-bottom: 2px solid var(--navy-light);
+    overflow: hidden;
+  }
+  .radio-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 8px;
+    cursor: pointer;
+    background: var(--navy-pale);
+    border-right: 1px solid var(--grey-light);
+    transition: background 0.15s;
+  }
+  .radio-option:last-child { border-right: none; }
+  .radio-option input { display: none; }
+  .radio-option-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .radio-option.selected { background: var(--navy); }
+  .radio-option.selected .radio-option-label { color: var(--white); }
+
+  .why-chain {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--grey-light);
+    border-bottom: 2px solid var(--navy-light);
+    overflow: hidden;
+  }
+  .why-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--grey-light);
+  }
+  .why-row:last-child { border-bottom: none; }
+  .why-label {
+    background: var(--navy);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+    text-align: center;
+    text-transform: uppercase;
+    gap: 2px;
+    border-right: 3px solid var(--navy-mid);
+  }
+  .why-num { font-size: 20px; font-weight: 700; line-height: 1; }
+  .why-word { font-size: 9px; letter-spacing: 2px; opacity: 0.75; }
+  .why-row textarea {
+    flex: 1;
+    border: none;
+    border-bottom: none;
+    border-radius: 0;
+    min-height: 64px;
+    background: var(--white);
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+  .why-row textarea:focus {
+    background: var(--navy-pale);
+    box-shadow: none;
+    border: none;
+    outline: 2px solid var(--navy) inset;
+  }
+
+  .root-cause-block {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    padding: 18px 20px;
+    margin-top: 2px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .root-cause-badge {
+    background: var(--red);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+    white-space: nowrap;
+    align-self: center;
+    flex-shrink: 0;
+  }
+  .root-cause-block textarea {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-bottom: 2px solid rgba(255,255,255,0.5);
+    color: var(--white);
+    min-height: 68px;
+    font-size: 13.5px;
+  }
+  .root-cause-block textarea::placeholder { color: rgba(255,255,255,0.45); }
+  .root-cause-block textarea:focus {
+    background: rgba(255,255,255,0.18);
+    box-shadow: none;
+    outline: none;
+  }
+
+  .ca-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 130px;
+    border: 1px solid var(--grey-light);
+    border-bottom: 1px solid var(--grey-light);
+    margin-bottom: -1px;
+  }
+  .ca-row:last-child { border-bottom: 2px solid var(--navy-light); }
+  .ca-type {
+    background: var(--navy-pale);
+    border-right: 1px solid var(--grey-light);
+    padding: 10px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+  }
+  .ca-row textarea {
+    border: none;
+    border-radius: 0;
+    background: var(--white);
+    min-height: 72px;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-right: 1px solid var(--grey-light);
+  }
+  .ca-row textarea:focus { background: var(--navy-pale); box-shadow: none; outline: 2px solid var(--navy) inset; }
+  .ca-due {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--navy-pale);
+  }
+  .ca-due label { font-size: 9px; letter-spacing: 1px; }
+  .ca-due input { min-width: 0; font-size: 12px; }
+
+  .accept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .accept-box {
+    border: 1px solid var(--grey-light);
+    border-bottom: 2px solid var(--navy-light);
+    overflow: hidden;
+  }
+  .accept-box-header {
+    background: var(--navy-pale);
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--grey-light);
+  }
+  .accept-box-body {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cert-block {
+    background: var(--navy-pale);
+    border: 1px solid var(--navy-light);
+    border-left: 4px solid var(--navy);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: var(--grey-dark);
+    line-height: 1.6;
+  }
+  .cert-block strong { color: var(--navy); }
+
+  .submit-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-top: 8px;
+  }
+  .btn-submit {
+    background: var(--navy);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 60px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    min-width: 280px;
+  }
+  .btn-submit:hover { background: var(--navy-mid); }
+  .btn-submit:active { transform: scale(0.98); background: var(--red); }
+  .submit-note { font-size: 11px; color: var(--grey-mid); letter-spacing: 0.5px; }
+
+  .form-footer {
+    border-top: 1px solid var(--grey-light);
+    padding: 12px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--navy-pale);
+  }
+  .footer-meta { font-size: 10px; color: var(--grey-mid); letter-spacing: 0.5px; }
+  .footer-meta strong { color: var(--navy); }
+
+  .field-error { border-bottom-color: var(--red-light) !important; background: #fff5f5 !important; }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,20,50,0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+  }
+  .overlay.show { display: flex; }
+  .overlay-card {
+    background: var(--white);
+    max-width: 480px;
+    width: 90%;
+    padding: 40px;
+    text-align: center;
+    border-top: 6px solid var(--navy);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .overlay-icon {
+    width: 56px; height: 56px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .overlay-icon svg { width: 28px; height: 28px; fill: none; stroke: white; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .overlay-card h2 {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .overlay-card p { font-size: 13.5px; color: var(--grey-dark); line-height: 1.6; margin-bottom: 24px; }
+  .overlay-card .btn-close {
+    background: var(--navy);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+    padding: 12px 36px;
+    border: none;
+    cursor: pointer;
+  }
+
+  @media (max-width: 640px) {
+    .form-body { padding: 20px 18px 32px; }
+    .header { padding: 20px 18px; flex-direction: column; align-items: flex-start; }
+    .field-grid.cols-2, .field-grid.cols-3 { grid-template-columns: 1fr; }
+    .ca-row { grid-template-columns: 1fr; }
+    .accept-grid { grid-template-columns: 1fr; }
+    .policy-banner { padding: 8px 18px; }
+    .form-footer { flex-direction: column; gap: 6px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="successOverlay">
+  <div class="overlay-card">
+    <div class="overlay-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>Form Submitted Successfully</h2>
+    <p>This 5-Why &amp; Corrective Action report has been routed to the responsible Quality Engineer for review. You will be notified of acceptance or rejection.</p>
+    <button class="btn-close" onclick="document.getElementById('successOverlay').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="header">
+    <div class="header-left">
+      <div class="doc-id">QF-RCCA-001 &nbsp;|&nbsp; Rev. A</div>
+      <h1>5-Why Investigation &amp; Corrective Action
+        <span>Nonconformance Reporting &mdash; Required for Top 3 Defects</span>
+      </h1>
+    </div>
+    <div class="header-right">
+      <div class="logo-text">QE</div>
+    </div>
+  </div>
+
+  <div class="policy-banner">
+    Mandatory for all WTs issued under top 3 defect codes &mdash; Effective immediately
+  </div>
+
+  <div class="form-body">
+
+    <!-- SECTION 1 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <div class="section-title">Incident Identification</div>
+      </div>
+      <div class="field-grid cols-3" style="margin-bottom:14px;">
+        <div class="field-group">
+          <label>WT Number <span class="required-mark">*</span></label>
+          <input type="text" id="wtNumber" placeholder="e.g. WT-2024-00441">
+        </div>
+        <div class="field-group">
+          <label>Date of Occurrence <span class="required-mark">*</span></label>
+          <input type="date" id="occurrenceDate">
+        </div>
+        <div class="field-group">
+          <label>Date Submitted <span class="required-mark">*</span></label>
+          <input type="date" id="submitDate">
+        </div>
+      </div>
+      <div class="field-grid cols-2" style="margin-bottom:14px;">
+        <div class="field-group">
+          <label>Program <span class="required-mark">*</span></label>
+          <select id="program">
+            <option value="" disabled selected>— Select Program —</option>
+            <option value="Program A">Program A</option>
+            <option value="Program B">Program B</option>
+            <option value="Program C">Program C</option>
+            <option value="Program D">Program D</option>
+            <option value="Program E">Program E</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Defect Code <span class="required-mark">*</span></label>
+          <select id="defectCode">
+            <option value="" disabled selected>— Select Defect Code —</option>
+            <option value="A">Defect A — (A)</option>
+            <option value="B">Defect B — (B)</option>
+            <option value="C">Defect C — (C)</option>
+            <option value="D">Defect D — (D)</option>
+            <option value="E">Defect E — (E)</option>
+            <option value="F">Defect F — (F)</option>
+            <option value="G">Defect G — (G)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-grid cols-2" style="margin-bottom:14px;">
+        <div class="field-group">
+          <label>Part Number <span class="required-mark">*</span></label>
+          <input type="text" id="partNumber" placeholder="e.g. G550-001-1234">
+        </div>
+        <div class="field-group">
+          <label>Work Order</label>
+          <input type="text" id="workOrder" placeholder="e.g. WO-88421">
+        </div>
+      </div>
+      <div class="field-grid cols-2" style="margin-bottom:14px;">
+        <div class="field-group">
+          <label>Submitted By (Supervisor / Lead) <span class="required-mark">*</span></label>
+          <input type="text" id="submittedBy" placeholder="Full Name">
+        </div>
+        <div class="field-group">
+          <label>Shift <span class="required-mark">*</span></label>
+          <div class="radio-group" id="shiftGroup">
+            <div class="radio-option" data-value="1st" onclick="selectShift(this)">
+              <input type="radio" name="shift" value="1st">
+              <span class="radio-option-label">1st Shift</span>
+            </div>
+            <div class="radio-option" data-value="2nd" onclick="selectShift(this)">
+              <input type="radio" name="shift" value="2nd">
+              <span class="radio-option-label">2nd Shift</span>
+            </div>
+          </div>
+          <input type="hidden" id="shiftValue">
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Defect Description <span class="required-mark">*</span></label>
+        <textarea id="defectDescription" placeholder="Describe the nonconformance in clear, factual terms. Include where on the part it was found and what was observed." rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">02</div>
+        <div class="section-title">5-Why Investigation</div>
+      </div>
+      <div style="font-size:12px; color:var(--grey-dark); margin-bottom:14px; line-height:1.6; border-left:3px solid var(--navy-light); padding-left:12px;">
+        Start with the confirmed defect, then ask "Why did this happen?" five times. Each answer becomes the input for the next Why. Do not jump to solutions — stay focused on causes.
+      </div>
+      <div class="why-chain">
+        <div class="why-row">
+          <div class="why-label"><span class="why-num">P</span><span class="why-word">Problem</span></div>
+          <textarea id="problem" placeholder="State the confirmed defect / problem as observed on the floor." rows="2"></textarea>
+        </div>
+        <div class="why-row">
+          <div class="why-label"><span class="why-num">1</span><span class="why-word">Why</span></div>
+          <textarea id="why1" placeholder="Why did this problem occur?" rows="2"></textarea>
+        </div>
+        <div class="why-row">
+          <div class="why-label"><span class="why-num">2</span><span class="why-word">Why</span></div>
+          <textarea id="why2" placeholder="Why did that happen?" rows="2"></textarea>
+        </div>
+        <div class="why-row">
+          <div class="why-label"><span class="why-num">3</span><span class="why-word">Why</span></div>
+          <textarea id="why3" placeholder="Why did that happen?" rows="2"></textarea>
+        </div>
+        <div class="why-row">
+          <div class="why-label"><span class="why-num">4</span><span class="why-word">Why</span></div>
+          <textarea id="why4" placeholder="Why did that happen?" rows="2"></textarea>
+        </div>
+        <div class="why-row">
+          <div class="why-label"><span class="why-num">5</span><span class="why-word">Why</span></div>
+          <textarea id="why5" placeholder="Why did that happen? This answer should point directly to a systemic or process-level failure." rows="2"></textarea>
+        </div>
+      </div>
+      <div class="root-cause-block">
+        <div class="root-cause-badge">Root Cause Statement</div>
+        <textarea id="rootCause" placeholder="Summarize the verified root cause in one clear, direct statement. Must reflect the final Why answer and be traceable back to the problem statement." rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">03</div>
+        <div class="section-title">Corrective Action Plan</div>
+      </div>
+      <div style="font-size:12px; color:var(--grey-dark); margin-bottom:14px; line-height:1.6; border-left:3px solid var(--navy-light); padding-left:12px;">
+        All three action types are required. Vague responses such as "retrain operator" are not acceptable — describe the specific action and how it will prevent recurrence.
+      </div>
+      <div class="ca-row">
+        <div class="ca-type">Immediate Containment</div>
+        <textarea id="caContainment" placeholder="What was done immediately to stop the defect from progressing or escaping?"></textarea>
+        <div class="ca-due">
+          <label>Target Date</label>
+          <input type="date" id="dateContainment">
+          <label style="margin-top:6px;">Owner</label>
+          <input type="text" id="ownerContainment" placeholder="Name">
+        </div>
+      </div>
+      <div class="ca-row">
+        <div class="ca-type">Corrective Action</div>
+        <textarea id="caCorrectiveAction" placeholder="What specific action will eliminate the root cause?"></textarea>
+        <div class="ca-due">
+          <label>Target Date</label>
+          <input type="date" id="dateCA">
+          <label style="margin-top:6px;">Owner</label>
+          <input type="text" id="ownerCA" placeholder="Name">
+        </div>
+      </div>
+      <div class="ca-row">
+        <div class="ca-type">Preventive Action</div>
+        <textarea id="caPreventiveAction" placeholder="What systemic change will prevent this from occurring in other processes or areas?"></textarea>
+        <div class="ca-due">
+          <label>Target Date</label>
+          <input type="date" id="datePA">
+          <label style="margin-top:6px;">Owner</label>
+          <input type="text" id="ownerPA" placeholder="Name">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">04</div>
+        <div class="section-title">Effectiveness Verification</div>
+      </div>
+      <div class="field-grid cols-2">
+        <div class="field-group">
+          <label>Verification Method <span class="required-mark">*</span></label>
+          <select id="verificationMethod">
+            <option value="" disabled selected>— Select Method —</option>
+            <option>Floor Walk / Direct Observation</option>
+            <option>Inspection Record Review</option>
+            <option>WT / NCR Trend Analysis (30-day)</option>
+            <option>WT / NCR Trend Analysis (60-day)</option>
+            <option>Audit / Layered Process Audit</option>
+            <option>Training Completion + Practical Eval</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Verification Target Date</label>
+          <input type="date" id="verifyDate">
+        </div>
+        <div class="field-group" style="grid-column: 1 / -1;">
+          <label>Verification Criteria — What does "success" look like?</label>
+          <textarea id="verificationCriteria" placeholder="e.g., Zero recurrence of this defect code on this operation within 30 days of corrective action implementation." rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-number">05</div>
+        <div class="section-title">Quality Engineer Review — For QE Use Only</div>
+      </div>
+      <div class="accept-grid">
+        <div class="accept-box">
+          <div class="accept-box-header">Review Disposition</div>
+          <div class="accept-box-body">
+            <select id="caStatus">
+              <option value="" disabled selected>— Pending QE Review —</option>
+              <option value="accepted">Accepted</option>
+              <option value="rejected">Rejected — Revision Required</option>
+              <option value="conditional">Conditionally Accepted</option>
+            </select>
+          </div>
+        </div>
+        <div class="accept-box">
+          <div class="accept-box-header">QE Signature / Date</div>
+          <div class="accept-box-body">
+            <input type="text" id="qeName" placeholder="QE Name">
+            <input type="date" id="qeDate">
+          </div>
+        </div>
+        <div class="accept-box" style="grid-column: 1 / -1;">
+          <div class="accept-box-header">QE Review Notes</div>
+          <div class="accept-box-body">
+            <textarea id="qeNotes" placeholder="Note any deficiencies, required revisions, or confirmation of acceptance." rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-block">
+      By submitting this form, <strong>I certify that the information entered is accurate and complete to the best of my knowledge</strong>. I understand that incomplete or inaccurate submissions will be rejected and returned for revision. This document constitutes a formal quality record under the Quality Management System.
+    </div>
+
+    <div class="submit-zone">
+      <button class="btn-submit" onclick="submitForm()">Submit for QE Review</button>
+      <div class="submit-note">This form will be routed directly to the assigned Quality Engineer upon submission.</div>
+    </div>
+
+  </div>
+
+  <div class="form-footer">
+    <div class="footer-meta"><strong>Document:</strong> QF-RCCA-001 &nbsp;|&nbsp; <strong>Rev:</strong> A &nbsp;|&nbsp; <strong>Effective:</strong> 2026</div>
+    <div class="footer-meta"><strong>Owner:</strong> Quality Engineering</div>
+    <div class="footer-meta">AS9100 Controlled Document</div>
+  </div>
+
+</div>
+
+<script>
+  function selectShift(el) {
+    document.querySelectorAll('#shiftGroup .radio-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input[type=radio]').checked = true;
+    document.getElementById('shiftValue').value = el.dataset.value;
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('submitDate').value = today;
+  });
+
+  const requiredFields = [
+    'wtNumber','occurrenceDate','submitDate','program','defectCode',
+    'partNumber','submittedBy','defectDescription',
+    'problem','why1','why2','why3','why4','why5','rootCause',
+    'caContainment','caCorrectiveAction','caPreventiveAction',
+    'verificationMethod','verificationCriteria'
+  ];
+
+  function validateForm() {
+    let valid = true;
+    if (!document.getElementById('shiftValue').value) {
+      document.getElementById('shiftGroup').style.outline = '2px solid #c0392b';
+      valid = false;
+    } else {
+      document.getElementById('shiftGroup').style.outline = 'none';
+    }
+    requiredFields.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!el.value || el.value.trim() === '') {
+        el.classList.add('field-error'); valid = false;
+      } else {
+        el.classList.remove('field-error');
+      }
+    });
+    return valid;
+  }
+
+  function buildEmailBody() {
+    const g = id => (document.getElementById(id)?.value || '').trim();
+    return `5-WHY CORRECTIVE ACTION REPORT
+Document: QF-RCCA-001 Rev A
+Submitted: ${g('submitDate')}
+
+═══════════════════════════════════════
+SECTION 1 — INCIDENT IDENTIFICATION
+═══════════════════════════════════════
+WT Number:          ${g('wtNumber')}
+Date of Occurrence: ${g('occurrenceDate')}
+Program:            ${g('program')}
+Defect Code:        ${g('defectCode')}
+Part Number:        ${g('partNumber')}
+Work Order:         ${g('workOrder')}
+Submitted By:       ${g('submittedBy')}
+Shift:              ${g('shiftValue')}
+
+Defect Description:
+${g('defectDescription')}
+
+═══════════════════════════════════════
+SECTION 2 — 5-WHY INVESTIGATION
+═══════════════════════════════════════
+Problem Statement:
+${g('problem')}
+
+Why 1: ${g('why1')}
+Why 2: ${g('why2')}
+Why 3: ${g('why3')}
+Why 4: ${g('why4')}
+Why 5: ${g('why5')}
+
+ROOT CAUSE STATEMENT:
+${g('rootCause')}
+
+═══════════════════════════════════════
+SECTION 3 — CORRECTIVE ACTION PLAN
+═══════════════════════════════════════
+Immediate Containment:
+${g('caContainment')}
+  Owner: ${g('ownerContainment')}  |  Target: ${g('dateContainment')}
+
+Corrective Action:
+${g('caCorrectiveAction')}
+  Owner: ${g('ownerCA')}  |  Target: ${g('dateCA')}
+
+Preventive Action:
+${g('caPreventiveAction')}
+  Owner: ${g('ownerPA')}  |  Target: ${g('datePA')}
+
+═══════════════════════════════════════
+SECTION 4 — EFFECTIVENESS VERIFICATION
+═══════════════════════════════════════
+Method: ${g('verificationMethod')}
+Target Date: ${g('verifyDate')}
+Success Criteria:
+${g('verificationCriteria')}
+
+═══════════════════════════════════════
+— QE REVIEW SECTION —
+To be completed by assigned Quality Engineer only.
+═══════════════════════════════════════`;
+  }
+
+  function submitForm() {
+    if (!validateForm()) {
+      alert('Please complete all required fields (marked with *) before submitting.');
+      const firstError = document.querySelector('.field-error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // ── REPLACE THIS WITH YOUR QE EMAIL ADDRESS ──
+    const QE_EMAIL = 'qe-reviewer@company.com';
+
+    const subject = encodeURIComponent(
+      `5-Why CA Form — WT# ${document.getElementById('wtNumber').value.trim()} | ${document.getElementById('defectCode').value} | ${document.getElementById('submittedBy').value.trim()}`
+    );
+    const body = encodeURIComponent(buildEmailBody());
+    window.location.href = `mailto:${QE_EMAIL}?subject=${subject}&body=${body}`;
+
+    setTimeout(() => {
+      document.getElementById('successOverlay').classList.add('show');
+    }, 800);
+  }
+</script>
+</body>
+</html>
